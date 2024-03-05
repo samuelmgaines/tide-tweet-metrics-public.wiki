@@ -1,0 +1,22 @@
+![Original Logo](https://github.com/tefreeman/TideTweetMetrics/assets/144275773/b76f12cc-4a9e-43b7-8a2a-a28dd474179a)
+
+Introducing **_Tide Tweet Metrics_**, a sophisticated project tailored for the University of Alabama's Computer Science department. This initiative is dedicated to developing a comprehensive metrics dashboard, enabling the department to strategically evaluate its Twitter presence in comparison to peer institutions.
+
+# Project Goals
+* Enhance the comprehension of UA Computer Science's Twitter presence among educators and administrators.
+* Enable easy comparison of UA Computer Science's Twitter presence with peer universities for educators and administrators.
+* Guide UA Computer Science Twitter managers in posting engaging content.
+
+# Deliverables
+### • [Project Pitch](https://docs.google.com/presentation/d/1_ndLNso9L1QaOeIawukKyYgYCgfs3MkfU5mAyQ4rDd8/edit#slide=id.g4dfce81f19_0_45)
+### • [Sprint 1](https://drive.google.com/drive/folders/17E7PEHwGPLRMq7MaiZbd3wrKN9CX5iIy?usp=drive_link)
+> * [Sprint Presentation](https://docs.google.com/presentation/d/1RQNjcQBtS4DgBjW8bEuViu9-fvtJ24T_pFamHkRa3a4/edit?usp=drive_link)
+> * [Project Backlog](https://docs.google.com/spreadsheets/d/1c1AKfJJnrVr5MvL1DDjHu0ZuTo9WH2nI/edit?usp=drive_link&ouid=114736317769786955206&rtpof=true&sd=true)
+> * [Sprint Planning Document](https://docs.google.com/document/d/17BqvZBwD7wFAJOW2Eju-acaghxTf9E_7xSWnKQlzKl4/edit?usp=drive_link)
+> * [Sprint Goal Backlog](https://docs.google.com/document/d/12vIrOZ6dGtG4hjUwXUkUkkQsPRY9l7J0/edit?usp=drive_link&ouid=114736317769786955206&rtpof=true&sd=true)
+> * [Sprint Review and Retrospective](https://docs.google.com/document/d/1gDEcTpb2tie6woOo6QCmtpOxR-Xo42HW/edit?usp=drive_link&ouid=114736317769786955206&rtpof=true&sd=true)
+### • Sprint 2
+### • Sprint 3
+# Biographies
+* https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Biographies
+
