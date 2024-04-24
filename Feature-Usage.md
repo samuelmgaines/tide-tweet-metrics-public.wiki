@@ -27,5 +27,3 @@ An approved user can log in from the home page by clicking "Create Account / Log
 # Email Reporting
 
 # Tweet Optimizer
-
-# Testing System
