@@ -1,9 +1,3 @@
-# Prompt
-- List of features and how to use them (Should link to sprint features in the project)
--  Document results of each function and how they link to other functions 
-Ex: "placed orders that have not been fulfilled can be viewed on the in process screen"..."there are three types of user accounts"
-- How are external resources incorporated?
-
 # Authentication and Permissions
 
 ### Permissions
@@ -19,6 +13,18 @@ To approve or reject an account, an admin should log in and click "My Profile" o
 An approved user can log in from the home page by clicking "Create Account / Log in" and then entering credentials. The user can log out by clicking the log out icon at the top right of the page.
 
 # Dashboard Manipulation
+
+### Grids, Cards and Graphs
+A dashboard consists of a collection of grids. There are two types of grids: card grids (containing cards) and graph grids (containing, you guessed it, graphs). Cards display numerical metrics from one or two accounts. Graphs can visually show metrics for any number of accounts.
+
+### Manipulating Grids, Cards, and Graphs
+To create your first grid on a dashboard, click "Add my first grid". From here, choose a name for your grid and a grid type (card grid or graph grid). Then, specify which cards/graphs to include in your new grid.
+
+Clicking "Grid Edit" allows a user to create, move, and delete grids. The user can add a new grid by clicking "Add Grid" and creating a new grid as specified above. The user can change the order of grids by dragging them up or down accordingly. The user can also delete a grid by clicking the trash can icon by a specific grid. When the user is done editing grids, he or she should click "Confirm".
+
+Clicking "Card Edit" allows a user to create, move, and delete cards/graphs within a grid. The user can add a new card/graph to a grid by clicking the plus sign in a grid and specifying which card/graph to add. The user can move cards/graphs within a grid by dragging the card/graph to its new desired location. The user can also delete a card/graph by clicking the red x at the top right corner of a specific card/graph. When the user is done editing cards/graphs, he or she should click "Confirm".
+
+### Custom Dashboards
 
 # Metric System
 
