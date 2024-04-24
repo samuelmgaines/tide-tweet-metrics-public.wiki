@@ -25,6 +25,7 @@ Clicking "Grid Edit" allows a user to create, move, and delete grids. The user c
 Clicking "Card Edit" allows a user to create, move, and delete cards/graphs within a grid. The user can add a new card/graph to a grid by clicking the plus sign in a grid and specifying which card/graph to add. The user can move cards/graphs within a grid by dragging the card/graph to its new desired location. The user can also delete a card/graph by clicking the red x at the top right corner of a specific card/graph. When the user is done editing cards/graphs, he or she should click "Confirm".
 
 ### Custom Dashboards
+Users can create more than one dashboard. A user can create a dashboard by clicking "Add" under "Custom Boards" on the sidebar. The user should then name the dashboard. The new dashboard can be accessed through the sidebar and edited like normal.
 
 # Metric System
 
