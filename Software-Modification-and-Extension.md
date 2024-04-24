@@ -18,4 +18,11 @@ If, instead, you would like to develop and test new code without spinning up Doc
 
   - If you do not have information in your Mongo Database, we have created a Mongo dump of about 100,000 that you can import to your database. It is located in the Google Drive of tidetweetmetrics@gmail.com:
 <img width="1006" alt="Screenshot 2024-04-24 at 6 18 29 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/25ef0673-141d-4b15-9466-fd2f0240b967">
+2. Make sure that you have a modern version of Python and Pip installed on your machine.
+https://realpython.com/python-virtual-environments-a-primer/
+https://pip.pypa.io/en/stable/installation/
+Install `requirements.txt`. We recommend that you do this within a virtual environment. For example:
+`python -m venv venv`
+`myenv\Scripts\activate` (Windows) OR `source myenv/bin/activate` (Mac).
+
 
