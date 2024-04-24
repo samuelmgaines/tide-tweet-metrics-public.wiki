@@ -1,9 +1,3 @@
-# Monica Prompt
-- If someone wanted to deploy your application on their own environment, what should they do?  
-- What software is needed?  (docker really shines here)
-- What are sources of
-- What external resources are used (put any free/paid tier information here)
-
 # Private Systems Deployment
 To deploy the private systems of this project (metric system, crawling system, testing system, and Django middleware) to a server of your choice, follow these steps. 
 1. If not already done, install Docker on your server.
