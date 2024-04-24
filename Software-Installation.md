@@ -14,3 +14,6 @@ To deploy the private systems of this project (metric system, crawling system, t
 6. Open `docker-compose.yml`. Similarly, set line 7 to this port. For the example from step 5, line 7 should read `- "80:80"`.
 7. Open `docker_runner.sh`. This is the script that deploys your project to Docker. Set line 9 to the database password you chose in step 4. Line 9 should read `password="your_password_here"`, where `your_password_here` is replaced with your chosen password.
 8. You are ready to deploy! Run the deployment script with `./docker_runner.sh`. You might need to adjust permissions or use `sudo` depending on the server.
+
+# Public System Deployment
+To deploy the public systems of this project (dashboard and Firebase middleware) to a server of your choice, follow these steps.
