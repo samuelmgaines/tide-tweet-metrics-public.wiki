@@ -16,6 +16,6 @@ If, instead, you would like to develop and test new code without spinning up Doc
 
 <img width="1112" alt="Screenshot 2024-04-24 at 6 17 21 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/3dc9163c-8c43-453a-b2ca-d7783eb9a4f4">
 
-  a. If you do not have information in your Mongo Database, we have created a Mongo dump of about 100,000 that you can import to your database. It is located in the Google Drive of tidetweetmetrics@gmail.com:
+  - If you do not have information in your Mongo Database, we have created a Mongo dump of about 100,000 that you can import to your database. It is located in the Google Drive of tidetweetmetrics@gmail.com:
 <img width="1006" alt="Screenshot 2024-04-24 at 6 18 29 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/25ef0673-141d-4b15-9466-fd2f0240b967">
 
