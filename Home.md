@@ -30,6 +30,3 @@ Introducing **_Tide Tweet Metrics_**, a sophisticated project tailored for the U
 > * [Sprint Review and Retrospective](https://docs.google.com/document/d/12zLsAzD7wggRT66iPl1fb7tI5_zI_0P8/edit)
 > * [Sponsor Meetings](https://docs.google.com/document/d/1TMhGHHL-WV-Uj-ROZEd-gt06sVGveYZGoUmNvDRGHnk/edit)
 
-# Biographies
-* https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Biographies
-
