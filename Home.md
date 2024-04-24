@@ -22,12 +22,13 @@ Introducing **_Tide Tweet Metrics_**, a sophisticated project tailored for the U
 > * [Sprint Goal Backlog](https://docs.google.com/document/d/1VsnvnHCU0CqRcOJ_hv_5_Pr_9T125VSt/edit)
 > * [Sprint Review and Retrospective](https://docs.google.com/document/d/1XzRkovcDUMZM-Pu37L7q6mjeKBfwxc0g/edit)
 ### • [Sprint 3](https://drive.google.com/drive/u/0/folders/1YxPdeFORH0Ykdd8W_2N6MJ_s8f1hCGEU)
-> * [Sponsor Meetings](https://docs.google.com/document/d/1TMhGHHL-WV-Uj-ROZEd-gt06sVGveYZGoUmNvDRGHnk/edit)
 > * [Sprint Presentation](https://docs.google.com/presentation/d/1h44RNy2_66MUjZGxq7b_0o2AJZ-3mvGPFuDO6uqVRaI/edit#slide=id.g4dfce81f19_0_45)
+> * [Project Demo](https://docs.google.com/document/d/1QbTSK9pdJRSrpQ2gLVoWkJ6Ip8tC5lzn/edit)
 > * [Project Backlog](https://docs.google.com/spreadsheets/d/1Cs9Si88uFdZ6gbu5W4lcph0LEbrZ19l4/edit?rtpof=true)
 > * [Sprint Planning Document](https://docs.google.com/document/d/1oxdSalK8G8XKn8DPCemX4hmmparRMd0WxaZ9kk6TUV0/edit)
 > * [Sprint Goal Backlog](https://docs.google.com/document/d/1jnO_YNl8AoDv8X2r6WbJCELI4SAk2RUj/edit)
 > * [Sprint Review and Retrospective](https://docs.google.com/document/d/12zLsAzD7wggRT66iPl1fb7tI5_zI_0P8/edit)
+> * [Sponsor Meetings](https://docs.google.com/document/d/1TMhGHHL-WV-Uj-ROZEd-gt06sVGveYZGoUmNvDRGHnk/edit)
 
 # Biographies
 * https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Biographies
