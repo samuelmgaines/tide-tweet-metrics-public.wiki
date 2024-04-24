@@ -6,3 +6,16 @@ Should also communicate style expectations
 How to run any existing automated testing.  Location of test cases
 
 ## How to Make Changes
+If you plan on running and testing things inside Docker, then follow the steps listed in this section of our wiki: https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Software-Installation. This will spin everything up in a Docker. When you make changes to the code, you can rebuild the Docker image and create new containers.
+
+If, instead, you would like to develop and test new code without spinning up Docker, follow the steps below:
+
+1. Clone the repository to some location on your machine.
+2. Alter `main_config.json` to point to the server where your Mongo Database is located. For instance, ours is currently located here, and so `main_config.json` is changed accordingly.
+<img width="397" alt="Screenshot 2024-04-24 at 6 17 52 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/494d04f9-219d-488b-9365-7f7c6abc76e8">
+
+<img width="1112" alt="Screenshot 2024-04-24 at 6 17 21 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/3dc9163c-8c43-453a-b2ca-d7783eb9a4f4">
+
+  a. If you do not have information in your Mongo Database, we have created a Mongo dump of about 100,000 that you can import to your database. It is located in the Google Drive of tidetweetmetrics@gmail.com:
+<img width="1006" alt="Screenshot 2024-04-24 at 6 18 29 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/25ef0673-141d-4b15-9466-fd2f0240b967">
+
