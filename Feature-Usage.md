@@ -3,3 +3,17 @@
 -  Document results of each function and how they link to other functions 
 Ex: "placed orders that have not been fulfilled can be viewed on the in process screen"..."there are three types of user accounts"
 - How are external resources incorporated?
+
+# Authentication and Permissions
+
+# Dashboard Manipulation
+
+# Metric System
+
+# Crawler
+
+# Email Reporting
+
+# Tweet Optimizer
+
+# Testing System
