@@ -6,6 +6,9 @@ Ex: "placed orders that have not been fulfilled can be viewed on the in process 
 
 # Authentication and Permissions
 
+### Permissions
+There are two types of users: admins and regular users ("users"). Users can login, create/edit dashboards, use the tweet optimizer, and opt in for email reports. Admins can do everything users can do along with changing the primary Twitter account, performing a metric update, and approving/removing user accounts.
+
 # Dashboard Manipulation
 
 # Metric System
