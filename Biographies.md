@@ -1,10 +1,10 @@
 ## Trevor Freeman
-<img src="https://media.licdn.com/dms/image/D4D03AQFfVyHTLjPPgA/profile-displayphoto-shrink_800_800/0/1707805637740?e=1713398400&v=beta&t=p4Bm0MaHglwRB42phMUvC3jz3z20XH8ayuTHDDxqPtQ" alt="Trevor Freeman portrait" width="500"/>
+<img src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/113761626/60afcf17-b08d-4dfa-89e8-03a5a64ef262" alt="Trevor Freeman portrait" width="500"/>
 
 Trevor Freeman is a senior at The University of Alabama studying Computer Science and Mathematics. He is interested in the fields of data science, machine learning, and software engineering. Trevor is often seen lurking at Crunch Fitness, despite his frequent complaints.
 
 ## Sam Gaines
-<img src="https://github.com/tefreeman/TideTweetMetrics/assets/113761626/3acec859-ae7f-40d8-98f1-8347e075497d" alt="sam" width="500"/>
+<img src="https://github.com/tefreeman/TideTweetMetrics/assets/113761626/3acec859-ae7f-40d8-98f1-8347e075497d" alt="Sam Gaines portrait" width="500"/>
 
 Sam Gaines is a student at The University of Alabama pursuing an M.S. in Computer Science and a B.S. in Computer Science and Mathematics with a Music minor. He hopes to work in either software development or data analysis after graduation. Outside of his academic studies, Sam is an experienced pianist. He also enjoys camping, traveling, and playing games with his friends.
 
