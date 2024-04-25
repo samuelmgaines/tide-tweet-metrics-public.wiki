@@ -53,7 +53,7 @@ Here are some highlights:
 - The `web/frontend` directory contains our frontend code.
   - This includes directives, guards, interfaces, modules, displayables, graphing, metric manipulation, and more.
 
-# How to run automated testing
+# How to Run Automated Testing
 User Acceptance Testing information/documentation can be found in the `test.md` file.
 <img width="1534" alt="Screenshot 2024-04-25 at 2 11 49 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/5812ef8b-48d3-4bf7-b8c2-f90969cdc865">
 
@@ -66,9 +66,9 @@ To execute a test, simply execute the script.
 - NOTE: The tests in the `tests/backend/metric_system/generators` subdirectory (and also the `tests/backend/metric_system/metrics/test_metric_word_frequency.py` file) are tested against the output contained in the `ex_testing_metric_out.json` file (in the root). This file is outputted by running the `tests/backend/metric_system/test_metric_system.py` file. It is essential that this json file is generated before testing the metric system.
 - NOTE: There is no point in running `tests/backend/metric_system/test_metric_system_helper.py`. This is a helper class that is used by 'test_metric_system.py`. However, if you want to view the two Profiles and six Tweets that are mocked to produce `ex_testing_metric_out.json`, that information can be found in this helper file.
 
-# How to view (and generate) documentation over the code
+# How to View (and Generate) Documentation Over The Code
 
-##Frontend Documentation
+## Frontend Documentation
 - This documentation is over the Typescript files is written in the form of Typedoc comments and generated via npx. If you have Node.js and npm installed, this should be taken care of.
 - From root directory of the project, `cd web/frontend`.
 - If you have made changes to the Typedoc comments, run `npx typedoc`. This will generate documentation in the `docs` subdirectory.
