@@ -27,4 +27,10 @@ Install `requirements.txt`. We recommend that you do this within a virtual envir
   - `venv\Scripts\activate` (Windows) OR `source venv/bin/activate` (Mac).
   - `pip install -r requirements.txt`.
 
+4. Make changes to the code as desired.
+
+5. Spin up the project by navigating to the web/frontend directory and running ng serve:
+  - `cd web/frontend`.
+  - `ng serve`.
+  - NOTE: To run this command, you will need to have Angular CLI installed, which itself requires Node.js, a JavaScript runtime, and npm (Node Package Manager) to manage packages.
 
