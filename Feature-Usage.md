@@ -48,7 +48,7 @@ Clicking "Card Edit" allows a user to create, move, and delete cards/graphs with
 ### State Persistence
 If you want your dashboard to return to a certain state (regarding Grids, Graphs, and Cards) when you reload it, hit the *Save* button in the top right corner.
 
-
+<img width="342" alt="Screenshot 2024-04-25 at 3 34 07 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/521a1b5c-f047-42d3-a9d5-2a373944a5fe">
 
 ### Custom Dashboards
 Users can create more than one dashboard. A user can create a dashboard by clicking "Add" under "Custom Boards" on the sidebar. The user should then name the dashboard. The new dashboard can be accessed through the sidebar and edited like normal.
