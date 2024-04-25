@@ -22,7 +22,7 @@ If, instead, you would like to develop and test new code without spinning up Doc
 https://realpython.com/python-virtual-environments-a-primer/
 https://pip.pypa.io/en/stable/installation/
 Install `requirements.txt`. We recommend that you do this within a virtual environment. For example:
-- `python -m venv venv`
-- `myenv\Scripts\activate` (Windows) OR `source myenv/bin/activate` (Mac).
+  - `python -m venv venv`
+  - `myenv\Scripts\activate` (Windows) OR `source myenv/bin/activate` (Mac).
 
 
