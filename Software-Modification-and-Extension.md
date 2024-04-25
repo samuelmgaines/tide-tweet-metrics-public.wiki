@@ -1,11 +1,4 @@
-# How to modify/extend software
-Assuming someone has followed the instruction for installing the application, how can they make changes?
-What compiler, languages?  What build management? Where are the dependencies listed?  Any automated builds?
-Where is the backlog and the project bug lists? Call out major issue such as migrating to better resources or new major versions that require retrofitting
-Should also communicate style expectations
-How to run any existing automated testing.  Location of test cases
-
-## How to Make Changes
+# How to Make Changes
 If you plan on running and testing things inside Docker, then follow the steps listed in this section of our wiki: https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Software-Installation. This will spin everything up in a Docker. When you make changes to the code, you can rebuild the Docker image and create new containers.
 
 If, instead, you would like to develop and test new code without spinning up Docker, follow the steps below:
@@ -41,7 +34,8 @@ Install `requirements.txt`. We recommend that you do this within a virtual envir
 <img width="1506" alt="Screenshot 2024-04-24 at 9 05 55 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/968114ae-9a57-48e5-a45b-3a2eab0cbc54">
 
 
-
+# Project Backlog
+The backlog for the project can be found here: https://docs.google.com/spreadsheets/d/1Cs9Si88uFdZ6gbu5W4lcph0LEbrZ19l4/edit#gid=2030720303
 
 
 
