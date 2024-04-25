@@ -30,7 +30,15 @@ Install `requirements.txt`. We recommend that you do this within a virtual envir
 4. Make changes to the code as desired.
 
 5. Spin up the project by navigating to the web/frontend directory and running ng serve:
+  - NOTE: To run this command, you will need to have Angular CLI installed, which itself requires Node.js, a JavaScript runtime, and npm (Node Package Manager) to manage packages.
+    - `npm install'.
+    - `npm install -g @angular/cli`.
   - `cd web/frontend`.
   - `ng serve`.
-  - NOTE: To run this command, you will need to have Angular CLI installed, which itself requires Node.js, a JavaScript runtime, and npm (Node Package Manager) to manage packages.
+<img width="440" alt="Screenshot 2024-04-24 at 9 02 33 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/621b0151-1bb7-4055-a427-e6001da25851">
+  - Control (or Command) click the localhost so that it opens in your browser.
+
+
+
+
 
