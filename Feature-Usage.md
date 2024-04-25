@@ -18,6 +18,7 @@ To create an account from the home page, a user should click on "Create Account 
 
 ### Account Controls
 To approve or reject an account, an admin should log in and click "My Profile" on the sidebar. The admin should scroll down to find the "Admin Control" section, where he or she can approve or reject each requested account by clicking the green checkmark or the red x. Here, the admin can also remove current accounts by clicking the drop down arrow beside "Approved Accounts" and clicking the trash can icon by the account to be removed.
+
 <img width="824" alt="Screenshot 2024-04-25 at 3 31 02 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/b0a75564-2fce-4f3a-87ce-2438ac677395">
 <img width="818" alt="Screenshot 2024-04-25 at 3 28 18 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/0e3381ee-53c4-48e8-9ad1-b494aae33705">
 
@@ -26,6 +27,8 @@ To approve or reject an account, an admin should log in and click "My Profile" o
 
 ### Grids, Cards and Graphs
 A dashboard consists of a collection of grids. There are two types of grids: card grids (containing cards) and graph grids (containing, you guessed it, graphs). Cards display numerical metrics from one or two accounts. Graphs can visually show metrics for any number of accounts.
+
+<img width="1536" alt="Screenshot 2024-04-25 at 3 51 44 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/9ddb22b0-307e-474a-9441-680fd56800d4">
 
 ### Manipulating Grids, Cards, and Graphs
 To create your first grid on a dashboard, click "Add my first grid". From here, choose a name for your grid and a grid type (card grid or graph grid). Then, specify which cards/graphs to include in your new grid.
@@ -36,7 +39,16 @@ To create your first grid on a dashboard, click "Add my first grid". From here, 
 
 Clicking "Grid Edit" allows a user to create, move, and delete grids. The user can add a new grid by clicking "Add Grid" and creating a new grid as specified above. The user can change the order of grids by dragging them up or down accordingly. The user can also delete a grid by clicking the trash can icon by a specific grid. When the user is done editing grids, he or she should click "Confirm".
 
+<img width="1536" alt="Screenshot 2024-04-25 at 3 53 32 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/14520300-deb8-40e7-90d8-c29cc93ca92a">
+
 Clicking "Card Edit" allows a user to create, move, and delete cards/graphs within a grid. The user can add a new card/graph to a grid by clicking the plus sign in a grid and specifying which card/graph to add. The user can move cards/graphs within a grid by dragging the card/graph to its new desired location. The user can also delete a card/graph by clicking the red x at the top right corner of a specific card/graph. When the user is done editing cards/graphs, he or she should click "Confirm".
+
+<img width="1536" alt="Screenshot 2024-04-25 at 3 54 15 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/9641dd51-e1ab-430d-b32c-d4fe41e41a48">
+
+### State Persistence
+If you want your dashboard to return to a certain state (regarding Grids, Graphs, and Cards) when you reload it, hit the *Save* button in the top right corner.
+
+
 
 ### Custom Dashboards
 Users can create more than one dashboard. A user can create a dashboard by clicking "Add" under "Custom Boards" on the sidebar. The user should then name the dashboard. The new dashboard can be accessed through the sidebar and edited like normal.
