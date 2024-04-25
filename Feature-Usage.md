@@ -5,9 +5,14 @@ There are two types of users: admins and regular users ("users"). Users can logi
 
 ### Creating an Account
 To create an account from the home page, a user should click on "Create Account / Log in" then "Create an account!". The user should then enter his or her email and password and submit. After this, this user must wait for an admin to approve the account creation.
+<img width="355" alt="Screenshot 2024-04-25 at 3 29 19 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/65263009-4941-4afb-be1c-d784ef5ee9f6">
+<img width="524" alt="Screenshot 2024-04-25 at 3 30 06 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/40a27982-3506-4bff-b7dd-a69d5d9fb48c">
+
 
 ### Account Controls
 To approve or reject an account, an admin should log in and click "My Profile" on the sidebar. The admin should scroll down to find the "Admin Control" section, where he or she can approve or reject each requested account by clicking the green checkmark or the red x. Here, the admin can also remove current accounts by clicking the drop down arrow beside "Approved Accounts" and clicking the trash can icon by the account to be removed.
+<img width="824" alt="Screenshot 2024-04-25 at 3 31 02 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/b0a75564-2fce-4f3a-87ce-2438ac677395">
+<img width="818" alt="Screenshot 2024-04-25 at 3 28 18 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/0e3381ee-53c4-48e8-9ad1-b494aae33705">
 
 ### Log In and Log Out
 An approved user can log in from the home page by clicking "Create Account / Log in" and then entering credentials. The user can log out by clicking the log out icon at the top right of the page.
