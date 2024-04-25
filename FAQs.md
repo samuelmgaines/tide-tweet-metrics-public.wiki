@@ -9,8 +9,5 @@ Depending on your server, Docker commands could require elevated privileges. Add
 ### Why are my metrics generated over time failing the automated tests? They were working yesterday, and I made no changes.
 The automated tests compare manually calculated metrics with mass generated metrics. These generated metrics are stored in `ex_testing_metric_out.json`. If your metrics over time are failing, it is probably because this file was generated in the past (and is therefore holding out of date metrics). Make sure you update the contents of this file by executing `tests/backend/metric_system/test_metric_system.py`. Remember, `main_config.json` must be configured to access the MongoDB, as this script reaches out to the database when generating the metric output.
 
-### Question 4
-Answer 4
-
 ### How can I be as cool as you guys?
 We're flattered that you asked. The answer is to become a member of the Tide Tweet Metrics community. Remember, **Keep it neat, data complete, Tide Tweet Metrics!**
