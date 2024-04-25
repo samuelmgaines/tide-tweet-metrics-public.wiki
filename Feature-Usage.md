@@ -57,6 +57,9 @@ Users can create more than one dashboard. A user can create a dashboard by click
 
 The metric system is a backend system responsible for calculating key metrics from given tweet data. An admin can run the metric system and generate updated metric by logging in, and then clicking My Profile on the sidebar. The admin should then click Update under Metric Update in the Admin Control section of the page.
 
+<img width="741" alt="Screenshot 2024-04-25 at 5 48 36 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/2afd00b0-bc72-4ead-89cd-a9f6a0e321fd">
+
+
 For more details on the inner-workings of the metric system, view the [Software Modification and Extension](https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Software-Modification-and-Extension) page of this Wiki.
 
 # Crawler
@@ -64,6 +67,8 @@ For more details on the inner-workings of the metric system, view the [Software 
 # Email Reporting
 
 Any user can opt in for email reports. The user should log in and click My Profile on the sidebar. The user should then check or uncheck the box beside "Opt in for E-Mail Reports" in the E-Mail Report section. Right now, the email system is set up so that each opted-in user will receive an email whenever the main dashboard is updated. However, further development could be done here to make it a weekly report giving any updates or trends.
+
+<img width="743" alt="Screenshot 2024-04-25 at 5 49 11 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/e834377c-7a6f-420f-89e4-8ca65d8fd8a0">
 
 # Tweet Optimizer
 
