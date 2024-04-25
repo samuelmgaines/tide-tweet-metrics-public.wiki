@@ -50,3 +50,5 @@ For more details on the inner-workings of the metric system, view the [Software 
 Any user can opt in for email reports. The user should log in and click My Profile on the sidebar. The user should then check or uncheck the box beside "Opt in for E-Mail Reports" in the E-Mail Report section. Right now, the email system is set up so that each opted-in user will receive an email whenever the main dashboard is updated. However, further development could be done here to make it a weekly report giving any updates or trends.
 
 # Tweet Optimizer
+
+Development is in progress. This section will be updated when the Tweet Optimizer is fully functional.
