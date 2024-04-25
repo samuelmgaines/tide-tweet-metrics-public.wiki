@@ -25,5 +25,6 @@ https://pip.pypa.io/en/stable/installation/
 Install `requirements.txt`. We recommend that you do this within a virtual environment. For example:
   - `python -m venv venv`
   - `venv\Scripts\activate` (Windows) OR `source venv/bin/activate` (Mac).
+  - `pip install -r requirements.txt`.
 
 
