@@ -53,6 +53,18 @@ Here are some highlights:
 - The `web/frontend` directory contains our frontend code.
   - This includes directives, guards, interfaces, modules, displayables, graphing, metric manipulation, and more.
 
+# How to run automated testing
+User Acceptance Testing information/documentation can be found in the `test.md` file.
+<img width="1534" alt="Screenshot 2024-04-25 at 2 11 49 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/5812ef8b-48d3-4bf7-b8c2-f90969cdc865">
+
+Automated test cases can be found in the `tests` directory, which can be found in the root directory of the project. Within this, the nested subdirectories match the structure of the repository as a whole. For instance, the test over `backend/crawler_sys/database.py` can be found at `test/backend/crawler_sys/test_database.py`.
+
+In depth info about these tests can be found in `test.md`.
+
+To execute a test, simply execute the script.
+- NOTE: `test_database.py` and `test_metric_system.py` both reach out to the database. Proper configuration
+
+
 # How to view (and generate) documentation over the code
 
 ##Frontend Documentation
@@ -70,8 +82,3 @@ Here are some highlights:
 - Run `open _build/html/index.html` to view the documentation in a web browser. Click the "backend package" link to view the page below, which contains the subdirectories and modules. View classes and functions as desired.
 <img width="1535" alt="Screenshot 2024-04-25 at 12 29 40 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/aee67712-779c-4ea1-b2a2-df0e95565407">
 <img width="1536" alt="Screenshot 2024-04-25 at 12 31 11 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/7df79a37-67bf-483e-a5eb-3b8396f81083">
-
-
-
-
-
