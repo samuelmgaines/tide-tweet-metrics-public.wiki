@@ -31,6 +31,8 @@ Users can create more than one dashboard. A user can create a dashboard by click
 
 The metric system is a backend system responsible for calculating key metrics from given tweet data. An admin can run the metric system and generate updated metric by logging in, and then clicking My Profile on the sidebar. The admin should then click Update under Metric Update in the Admin Control section of the page.
 
+For more details on the inner-workings of the metric system, view the [Software Modification and Extension](https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Software-Modification-and-Extension) page of this Wiki.
+
 # Crawler
 
 # Email Reporting
