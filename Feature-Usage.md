@@ -30,6 +30,10 @@ A dashboard consists of a collection of grids. There are two types of grids: car
 ### Manipulating Grids, Cards, and Graphs
 To create your first grid on a dashboard, click "Add my first grid". From here, choose a name for your grid and a grid type (card grid or graph grid). Then, specify which cards/graphs to include in your new grid.
 
+<img width="393" alt="Screenshot 2024-04-25 at 3 42 54 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/239ad78b-83be-447e-90b2-ba4c293aa5df">
+<img width="298" alt="Screenshot 2024-04-25 at 3 43 30 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/b2d469e7-69e9-4916-94b9-7d93e5a3413e">
+
+
 Clicking "Grid Edit" allows a user to create, move, and delete grids. The user can add a new grid by clicking "Add Grid" and creating a new grid as specified above. The user can change the order of grids by dragging them up or down accordingly. The user can also delete a grid by clicking the trash can icon by a specific grid. When the user is done editing grids, he or she should click "Confirm".
 
 Clicking "Card Edit" allows a user to create, move, and delete cards/graphs within a grid. The user can add a new card/graph to a grid by clicking the plus sign in a grid and specifying which card/graph to add. The user can move cards/graphs within a grid by dragging the card/graph to its new desired location. The user can also delete a card/graph by clicking the red x at the top right corner of a specific card/graph. When the user is done editing cards/graphs, he or she should click "Confirm".
