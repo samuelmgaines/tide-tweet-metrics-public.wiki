@@ -54,14 +54,15 @@ Here are some highlights:
   - This includes directives, guards, interfaces, modules, displayables, graphing, metric manipulation, and more.
 
 # How to view (and generate) documentation over the code
-##Frontend
+
+##Frontend Documentation
 - This documentation is over the Typescript files is written in the form of Typedoc comments and generated via npx. If you have Node.js and npm installed, this should be taken care of.
 - From root directory of the project, `cd web/frontend`.
 - If you have made changes to the Typedoc comments, run `npx typedoc`. This will generate documentation in the `docs` subdirectory.
 - Run `open docs/index.html` to view the documentation in a web browser. Navigate via the sidebar on the left; the important parts are located in "components", "core", and "views".
 <img width="1536" alt="Screenshot 2024-04-25 at 12 18 40 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/fe56e170-dc0b-48d8-8a0a-721a42c61d86">
 
-## Backend
+## Backend Documentation
 - This documentation is over the python files written in the form of ReadTheDocs comments and generated via Sphinx. If you don't have Sphinx installed, `pip install sphinx`. You do not have to go through the Sphinx quickstart process; this has already been done for you. Also, make sure to `pip install sphinx_rtd_theme`.
 - From the root directory of the project, `cd docs`.
 - If you have added new files, run `sphinx-apidoc --ext-autodoc -o . ..`.
