@@ -24,7 +24,7 @@ Install `requirements.txt`. We recommend that you do this within a virtual envir
 
 5. Spin up the project by navigating to the web/frontend directory and running ng serve:
   - NOTE: To run this command, you will need to have Angular CLI installed, which itself requires Node.js, a JavaScript runtime, and npm (Node Package Manager) to manage packages.
-    - `npm install'.
+    - `npm install`.
     - `npm install -g @angular/cli`.
   - `cd web/frontend`.
   - `ng serve`.
@@ -42,16 +42,34 @@ An overview of the different parts of our code can be found in the following vid
 
 Here are some highlights:
 - A issue we encountered was the shutdown of the mirror sites that we originally crawled. A need crawler was created to address this issue.
-- backend/crawler_sys is where the crawler code can be found.
-  - schedule.py is where the CrawlerScheduler is located. It is essentially the starting point. This is what manages the threads that get spun up to crawl Twitter.
-  - driver.py contains the custom Chrome driver.
-- backend/encoders is where the various encoders for data are located.
-- backend/firebase_cli contains our cloud functions. This how our Firebase and Django communicate.
-- backend/metric_system contains our metric system, which generates useful metrics from the raw data. This is where you likely want to start when seeking to understand the system.
+- `backend/crawler_sys` is where the crawler code can be found.
+  - `schedule.py` is where the CrawlerScheduler is located. It is essentially the starting point. This is what manages the threads that get spun up to crawl Twitter.
+  - `driver.py` contains the custom Chrome driver.
+- `backend/encoders` is where the various encoders for data are located.
+- `backend/firebase_cli` contains our cloud functions. This how our Firebase and Django communicate.
+- `backend/metric_system` contains our metric system, which generates useful metrics from the raw data. This is where you likely want to start when seeking to understand the system.
   - The different metric types inherit from the Metric classes in metric.py.
   - Metric generators are found the generators subdirectory.
-- The web/frontend directory contains our frontend code.
+- The `web/frontend` directory contains our frontend code.
   - This includes directives, guards, interfaces, modules, displayables, graphing, metric manipulation, and more.
+
+# How to view (and generate) documentation over the code
+##Frontend
+- This documentation is over the Typescript files is written in the form of Typedoc comments and generated via npx. If you have Node.js and npm installed, this should be taken care of.
+- From root directory of the project, `cd web/frontend`.
+- If you have made changes to the Typedoc comments, run `npx typedoc`. This will generate documentation in the `docs` subdirectory.
+- Run `open docs/index.html` to view the documentation in a web browser. Navigate via the sidebar on the left; the important parts are located in "components", "core", and "views".
+<img width="1536" alt="Screenshot 2024-04-25 at 12 18 40 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/fe56e170-dc0b-48d8-8a0a-721a42c61d86">
+
+## Backend
+- This documentation is over the python files written in the form of ReadTheDocs comments and generated via Sphinx. If you don't have Sphinx installed, `pip install sphinx`. You do not have to go through the Sphinx quickstart process; this has already been done for you. Also, make sure to `pip install sphinx_rtd_theme`.
+- From the root directory of the project, `cd docs`.
+- If you have added new files, run `sphinx-apidoc --ext-autodoc -o . ..`.
+- If you have made changes to the ReadTheDocs comments, run `make clean` and `make html`. This generates the documentation HTML. You should get a "build succeeded" message, with a few warnings.
+- Run `open _build/html/index.html` to view the documentation in a web browser. Click the "backend package" link to view the page below, which contains the subdirectories and modules. View classes and functions as desired.
+<img width="1535" alt="Screenshot 2024-04-25 at 12 29 40 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/aee67712-779c-4ea1-b2a2-df0e95565407">
+<img width="1536" alt="Screenshot 2024-04-25 at 12 31 11 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/7df79a37-67bf-483e-a5eb-3b8396f81083">
+
 
 
 
