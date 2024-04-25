@@ -25,7 +25,7 @@ https://pip.pypa.io/en/stable/installation/
 Install `requirements.txt`. We recommend that you do this within a virtual environment. For example:
   - `python -m venv venv`
   - `venv\Scripts\activate` (Windows) OR `source venv/bin/activate` (Mac).
-  - `pip install -r requirements.txt`.
+  - `pip install -r requirements.txt`. Dependencies are listed in this file.
 
 4. Make changes to the code as desired.
 
@@ -36,7 +36,11 @@ Install `requirements.txt`. We recommend that you do this within a virtual envir
   - `cd web/frontend`.
   - `ng serve`.
 <img width="440" alt="Screenshot 2024-04-24 at 9 02 33 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/621b0151-1bb7-4055-a427-e6001da25851">
+
   - Control (or Command) click the localhost so that it opens in your browser.
+<img width="1506" alt="Screenshot 2024-04-24 at 9 05 55 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/968114ae-9a57-48e5-a45b-3a2eab0cbc54">
+
+
 
 
 
