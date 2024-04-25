@@ -37,6 +37,22 @@ Install `requirements.txt`. We recommend that you do this within a virtual envir
 # Project Backlog
 The backlog for the project can be found here: https://docs.google.com/spreadsheets/d/1Cs9Si88uFdZ6gbu5W4lcph0LEbrZ19l4/edit#gid=2030720303
 
+# Issues and Understanding the System
+An overview of the different parts of our code can be found in the following video: https://www.youtube.com/watch?v=aD5V8q7EFWI. We *highly* recommend watching the Detailed Code Review, which starts at the 18:09 mark.
+
+Here are some highlights:
+- A issue we encountered was the shutdown of the mirror sites that we originally crawled. A need crawler was created to address this issue.
+- backend/crawler_sys is where the crawler code can be found.
+  - schedule.py is where the CrawlerScheduler is located. It is essentially the starting point. This is what manages the threads that get spun up to crawl Twitter.
+  - driver.py contains the custom Chrome driver.
+- backend/encoders is where the various encoders for data are located.
+- backend/firebase_cli contains our cloud functions. This how our Firebase and Django communicate.
+- backend/metric_system contains our metric system, which generates useful metrics from the raw data. This is where you likely want to start when seeking to understand the system.
+  - The different metric types inherit from the Metric classes in metric.py.
+  - Metric generators are found the generators subdirectory.
+- The web/frontend directory contains our frontend code.
+  - This includes directives, guards, interfaces, modules, displayables, graphing, metric manipulation, and more.
+
 
 
 
