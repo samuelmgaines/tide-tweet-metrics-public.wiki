@@ -3,6 +3,11 @@
 ### Permissions
 There are two types of users: admins and regular users ("users"). Users can login, create/edit dashboards, use the tweet optimizer, and opt in for email reports. Admins can do everything users can do along with changing the primary Twitter account, performing a metric update, and approving/removing user accounts.
 
+### Log In and Log Out
+An approved user can log in from the home page by clicking "Create Account / Log in" and then entering credentials. The user can log out by clicking the log out icon at the top right of the page.
+<img width="342" alt="Screenshot 2024-04-25 at 3 34 07 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/521a1b5c-f047-42d3-a9d5-2a373944a5fe">
+
+
 ### Creating an Account
 To create an account from the home page, a user should click on "Create Account / Log in" then "Create an account!". The user should then enter his or her email and password and submit. After this, this user must wait for an admin to approve the account creation.
 
@@ -15,8 +20,6 @@ To approve or reject an account, an admin should log in and click "My Profile" o
 <img width="824" alt="Screenshot 2024-04-25 at 3 31 02 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/b0a75564-2fce-4f3a-87ce-2438ac677395">
 <img width="818" alt="Screenshot 2024-04-25 at 3 28 18 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/0e3381ee-53c4-48e8-9ad1-b494aae33705">
 
-### Log In and Log Out
-An approved user can log in from the home page by clicking "Create Account / Log in" and then entering credentials. The user can log out by clicking the log out icon at the top right of the page.
 
 # Dashboard Manipulation
 
