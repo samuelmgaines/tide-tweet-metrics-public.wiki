@@ -5,6 +5,7 @@ There are two types of users: admins and regular users ("users"). Users can logi
 
 ### Log In and Log Out
 An approved user can log in from the home page by clicking "Create Account / Log in" and then entering credentials. The user can log out by clicking the log out icon at the top right of the page.
+
 <img width="342" alt="Screenshot 2024-04-25 at 3 34 07 PM" src="https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/99680407/521a1b5c-f047-42d3-a9d5-2a373944a5fe">
 
 
