@@ -1,4 +1,4 @@
-![Original Logo](https://github.com/tefreeman/TideTweetMetrics/assets/144275773/b76f12cc-4a9e-43b7-8a2a-a28dd474179a)
+![Logo](https://github.com/samuelmgaines/tide-tweet-metrics-public/assets/113761626/c0a23617-de73-472b-b416-602e5630e97e)
 
 Introducing **_Tide Tweet Metrics_**, a sophisticated project tailored for the University of Alabama's Computer Science department. This initiative is dedicated to developing a comprehensive metrics dashboard, enabling the department to strategically evaluate its Twitter presence in comparison to peer institutions.
 
