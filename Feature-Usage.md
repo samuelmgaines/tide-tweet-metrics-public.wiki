@@ -29,8 +29,12 @@ Users can create more than one dashboard. A user can create a dashboard by click
 
 # Metric System
 
+The metric system is a backend system responsible for calculating key metrics from given tweet data. An admin can run the metric system and generate updated metric by logging in, and then clicking My Profile on the sidebar. The admin should then click Update under Metric Update in the Admin Control section of the page.
+
 # Crawler
 
 # Email Reporting
+
+Any user can opt in for email reports. The user should log in and click My Profile on the sidebar. The user should then check or uncheck the box beside "Opt in for E-Mail Reports" in the E-Mail Report section. Right now, the email system is set up so that each opted-in user will receive an email whenever the main dashboard is updated. However, further development could be done here to make it a weekly report giving any updates or trends.
 
 # Tweet Optimizer
