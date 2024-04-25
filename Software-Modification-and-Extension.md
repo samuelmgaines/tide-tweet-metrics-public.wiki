@@ -62,8 +62,9 @@ Automated test cases can be found in the `tests` directory, which can be found i
 In depth info about these tests can be found in `test.md`.
 
 To execute a test, simply execute the script.
-- NOTE: `test_database.py` and `test_metric_system.py` both reach out to the database. Proper configuration
-
+- NOTE: `test_database.py` and `test_metric_system.py` both reach out to the database. Proper configuration of `main_config.json` is essential before running these.
+- NOTE: The tests in the `tests/backend/metric_system/generators` subdirectory (and also the `tests/backend/metric_system/metrics/test_metric_word_frequency.py` file) are tested against the output contained in the `ex_testing_metric_out.json` file (in the root). This file is outputted by running the `tests/backend/metric_system/test_metric_system.py` file. It is essential that this json file is generated before testing the metric system.
+- NOTE: There is no point in running `tests/backend/metric_system/test_metric_system_helper.py`. This is a helper class that is used by 'test_metric_system.py`. However, if you want to view the two Profiles and six Tweets that are mocked to produce `ex_testing_metric_out.json`, that information can be found in this helper file.
 
 # How to view (and generate) documentation over the code
 
