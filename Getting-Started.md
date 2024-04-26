@@ -38,7 +38,7 @@ Before diving into your first metrics addition, setting up your environment is c
 2. Download the database dump from [Google Drive](https://drive.google.com/file/d/1kMiBCRaSD-OpLBI6Avcq4O4IokIdv2hV/view?usp=sharing) and add it to the `mongodb_dump` folder in the main directory of the repository. Unzip the file to ensure the directory contains `/mongodb_dump/admin`, `/mongodb_dump/Test_DB`, etc.
 3. Navigate to the repository's root in your terminal and run `docker-compose up --build`. 
 
-You can verify everything is operational by visiting `http://localhost:27017/`. It will confirm that the database is up and running.
+You can verify everything is operational by visiting `http://localhost:27017/`. You should see the message: "It looks like you are trying to access MongoDB over HTTP on the native driver port."
 
 ### MongoDB Access
 - We are currently using twitter_v2 as the main database.
