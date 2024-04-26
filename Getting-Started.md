@@ -80,7 +80,7 @@ If you prefer to set up the environment manually:
 2. **Run a Test Script:**
    - Navigate to `/scripts/generate_metrics.py`.
    - Locate the function `build_metrics`.
-     - Set `debug_mode` to `true`. This changes the script to generate a `test.json` in the `/backend/out` folder for testing purposes.
+     - Set `debug_mode` to `True`. This changes the script to generate a `test.json` in the `/backend/out` folder for testing purposes.
    - **Important:** Always call `Config.init()` at the beginning of your script to allow the configuration system to read from `main_config.json`.
    - Import necessary configurations using:
      ```python
