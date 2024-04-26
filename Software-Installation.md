@@ -1,147 +1,344 @@
-Getting Started:
+# Getting Started with Tide Tweet Metrics
 
-Quick overview of different systems
+Welcome to the Tide Tweet Metrics documentation! This guide will provide a quick overview of the system's architecture, a walkthrough on setting up your development environment, and a tutorial on adding new metrics. Let's dive in!
 
-Tide Tweet Metrics is build on Four main independent systems: 
-Crawler system: located in backend/crawler_sys
-Metric system: located in backend/metric_system
-Angular frontend: located in web/frontend/
-A local MongoDB: which is contained in the docker.
+## System Overview
 
-Tide Tweet Metrics also has several sub systems:
-Firebase Cloud functions located in backend/firebase-cli
-Ai Tweet like prediction located in backend/ai
-Django middleware & request located in backend/middleware
-A testing framework located in /tests
+Tide Tweet Metrics is built upon four main systems, working together to provide a comprehensive analysis of Twitter data:
 
-The Firebase Cloud is hosted in the Firebase console which can be accessed via: https://console.firebase.google.com/u/0/ with our Tide Tweet Metrics google account.
+- **Crawler System**: Locates and retrieves data from Twitter. Found in `backend/crawler_sys`.
+- **Metric System**: Processes and analyzes the data collected by the crawler. Located in `backend/metric_system`.
+- **Angular Frontend**: The graphical interface where users can interact with Tide Tweet Metrics. Available in `web/frontend/`.
+- **Local MongoDB**: A Docker-contained MongoDB that stores retrieved and processed data.
+
+### Subsystems
+
+In addition to the main systems, Tide Tweet Metrics includes several important subsystems:
+
+- **Firebase Cloud Functions**: Integral cloud functions for backend processes. Path: `backend/firebase-cli`.
+- **AI Tweet Like Prediction**: AI algorithms predicting tweet popularity. Found in `backend/ai`.
+- **Django Middleware & Request Handling**: Manages communications between the frontend and backend. Located in `backend/middleware`.
+- **Testing Framework**: Ensures code reliability across updates. Found in `/tests`.
+
+The Firebase Cloud is accessible through the [Firebase Console](https://console.firebase.google.com/u/0/) using the Tide Tweet Metrics Google account.
+
+## Setting Up Your Environment
+
+Before diving into your first metrics addition, setting up your environment is crucial. Here are the steps to get you started:
+
+### Software Requirements
+
+- **Docker** (with Docker Compose support): [Download Docker](https://www.docker.com/products/docker-desktop/)
+- **Python 3.8 to 3.11.***: [Download Python](https://www.python.org/downloads/release/python-3119/)
+- **Node version 18.20.2 LTS**: [Download Node.js](https://nodejs.org/en/download)
+
+### Initial Setup
+
+1. Clone the repository into your desired directory.
+2. Download the database dump from [Google Drive](https://drive.google.com/file/d/1kMiBCRaSD-OpLBI6Avcq4O4IokIdv2hV/view?usp=sharing) and add it to the `mongodb_dump` folder in the main directory of the repository. Unzip the file to ensure the directory contains `/mongodb_dump/admin`, `/mongodb_dump/Test_DB`, etc.
+3. Navigate to the repository's root in your terminal and run `docker-compose up --build`. 
+
+You can verify everything is operational by visiting `http://localhost:27017/`. It will confirm that the database is up and running.
+
+### MongoDB Access
+- We are currently using twitter_v2 as the main database.
+- For database exploration, it is advised to use **Mongo Compass GUI**: [Download Mongo Compass](https://www.mongodb.com/try/download/compass)
+- The default MongoDB credentials are:
+  - **Username**: `Admin`
+  - **Password**: `your_password_here`
+
+> **Note**: These credentials are not secure and are meant for local development only. Remember to use stronger credentials in a production environment.
+
+## Setting Up Your Python Environment
+
+### Using Our VSCode Repository
+
+1. **Install the Virtual Environment:**
+   We highly recommend using our repository with Visual Studio Code (VSCode) as it includes custom `.vscode` settings for an optimized setup. To create the environment:
+   - Press `Ctrl + Shift + P` in VSCode to open the command palette.
+   - Type and select `Python: Create Environment`.
+   - Choose a Python version between `3.9` and `3.11.*`.
+   - Select `Install with requirements.txt` to install all necessary packages.
+
+### Manually Creating a Virtual Environment
+
+If you prefer to set up the environment manually:
+   - Look up venv initialization instructions specific to your operating system.
+   - Once your terminal is activated with venv, install the required packages using:
+     ```bash
+     python -m pip install -r requirements.txt
+     ```
+
+## Configuration and Verification
+
+1. **Configure the Application:**
+   - In the main repository directory, find the file `main_config.json`.
+   - Set the `host` to `localhost` and `port` to `27017`.
+   - Ensure that the `DB.Name` is set to `twitter_v2`.
+   - Verify that `DB.user` and `DB.password` match your Docker database credentials.
+
+2. **Run a Test Script:**
+   - Navigate to `/scripts/generate_metrics.py`.
+   - Locate the function `build_metrics`.
+     - Set `debug_mode` to `true`. This changes the script to generate a `test.json` in the `/backend/out` folder for testing purposes.
+   - **Important:** Always call `Config.init()` at the beginning of your script to allow the configuration system to read from `main_config.json`.
+   - Import necessary configurations using:
+     ```python
+     from backend.config import Config
+     ```
+
+3. **Execute the Script:**
+   - You can run the script directly in VSCode by clicking the debug play button on the left sidebar.
+   - Alternatively, execute the script from a terminal within the main directory of the repository to ensure all paths are correctly set.
+
+4. **Verify Output:**
+   - Navigate to `/backend/out/test.json`.
+   - Open the file to confirm it starts with `{"tweet_likes-mean"...`.
+
+## Creating a Metric
+Welcome to our metrics system where much of the complexity is abstracted away. While this guide focuses on creating a simple metric, we encourage you to explore the directories `backend/metric_system/compiler` and `backend/metric_system/helpers/` when you're ready to dive deeper.
+
+### Getting Started
+First, open the file located at `/metric_system/metric.py`. This file contains the classes you can derive from to create your custom metrics. We've made this as straightforward as possible, though be prepared, statistics can get complex!
+
+### The `Metric` Class
+- **Purpose**: Think of this as an abstract class that you typically wouldn't derive from directly. However, it's available if you need to hard-code information into the metric system.
+- **Usage**: This class is generally not extended unless you're integrating fixed data directly into the metrics.
+
+### The `ComputableMetric` Class
+- **Functionality**: Provides access to an abstract method `final_update` that you can override.
+- **Special Feature**: It offers connectivity to `TweetAnalyticsHelper` (referred to here as `stat_helper`), which acts as a container of `ProfileWithTweetProperties`. It holds every Twitter profile we crawl, along with numpy arrays over every statistic.
+- **Location to Explore**: You can find related classes at `/helpers/profile` within the metric system.
+
+### The `OverTweetMetric` Class
+- **Inheritance**: Extends from `ComputableMetric` and adds a method `tweet_update` that is called for every tweet processed.
+- **Advantage**: Provides additional power for metrics that require per-tweet computation.
+
+### The `DependentMetric` Class
+- **Purpose**: Useful for accessing metrics that are generated elsewhere within the system.
+- **Implementation Detail**: When using this class, inherit and call `get_metric(metric_name)`. Be sure to add `add_dependency(metric_name)` in the constructor, otherwise, an exception will be raised to handle dependency management.
+
+### The `MetricGenerator` Class
+- **Functionality**: Allows the creation of multiple metrics simultaneously. This is often the preferred class for metric creation.
+- **Common Use**: Many of our metrics are generated through `MetricGenerator` classes due to their ability to loop over properties and generate large sets of metrics efficiently.
 
 
-A Tutorial: 
+Let's transform and improve your guide into proper Markdown format:
 
-To help developers get on their feet and comfortable in our environment we present to you a tutorial on how to set up the software while showing you how to add your very own metric!
+```markdown
+# Metric Generator Tutorial
 
-Getting your environment ready:
+This guide will help you create a normalized metric generator for your project, which is particularly useful for metrics that are hard to compare directly due to their scale, such as "likes per follower".
 
-Unfortunately much of the software has trouble being run in docker. Docker doesn’t support driving external undetected chrome drivers, however it is a great tool to get a database loaded up and and ready to go. 
+## Step 1: Create Your File
 
-The first step is software requirements. Ensure that you have 
-Docker installed with Docker Compose support https://www.docker.com/products/docker-desktop/ 
-Python 3.8 to 3.11.* https://www.python.org/downloads/release/python-3119/ 
-Node version 18.20.2 LTS  https://nodejs.org/en/download 
+In the `generator` folder, create a new file named `gen_likes_per_follower_normalized.py`. This will be where you define your metric generator class.
 
-Next checkout the repo in your directory of choice. After checking out the the repo install the database dump from https://drive.google.com/file/d/1kMiBCRaSD-OpLBI6Avcq4O4IokIdv2hV/view?usp=sharing and 
-Add it to the mongodb_dump folder in the main directory of the repo. Unzip the file so that the directory contains /mongodb_dump/admin, mongodb_dump/Test_DB, …
-Now simply cd to the repo and run “docker-compose up --build”. You can verify that everything is working by accessing the url: http://localhost:27017/. It should inform you that everything is working. If you wish to explore the database we recommend you install Mongo Compass GUI: https://www.mongodb.com/try/download/compass. The default username for the mongodb is “Admin” and password is “your_password_here”. Not really secure, but when you are securing public knowledge, in a locally hosted database who really cares! When you want to launch it into a production environment definitely change it though. As of now we are used the twitter_v2 database. 
+## Step 2: Define Your Class
 
-Our next step is to get the virtual environment installed for python. I highly recommend you use our repository with vscode as we have custom “.vscode settings” so you can run any file from the debug button to the left. If you’re using vscode  ctrl+shift+p and go to Python create environment choose a python version from 3.9 to 3.11.*  and click install with requirements.txt. 
+Start by importing the necessary base classes and defining your new class:
 
-If you’re creating a virtual environment manually we recommend you look up venv initialization instructions for your environment. Once your terminal is hooked into venv you can run “python -m pip install -r requirements.txt” which should install all required packages.
-
-We are almost there. Lets verify that we have things up and running. In the main repo directory look for a file named main_config.json. This is the file that handles most of our configurations across backend systems.
-Set the host to localhost, port to 27017
-Verify that the “DB.Name” is set to “twitter_v2”
-And that the “DB.user” and “DB.password” align with the docker db credentials 
-
-Now lets run some code! Open the file  /scripts/generate_metrics.py. You’ll see a function called build_metrics. This is our full build metric function. We just want to test that our environment is working so we set the debug_mode to true. This will generate a test.json file in the /backend/out folder. One super important point. Before any script you generally MUST call Config.init() so that the config system can read the main_config.json and you MUST important from backend.config. 
-
-The debug mode limits the amount of tweets to go over so you may see some warnings, but the full metric system generation can take a while to run and we just wanna test it. You can either run the script by opening the file and clicking the debug play button on the left in vscode or you can run the script from a terminal that is currently running the the main directory of the repo. When running any system in our setup you must run from the main repo folder. We have this automatically setup in VScode. Let’s run it!
-
-Now navigate to the /backend/out/test.json. Open it and you should see it start with {"tweet_likes-mean"... 
-
-Now that we have the metrics system started let make our own metric! The metric system has much of the complexity abstracted away with several systems. We won’t overwhelm you today, but we encourage you to take a look at the “backend/metric_system/compiler” and “backend/metric_system/helpers/” when you’re ready! For now, lets open up the “/metric_system/metric.py” This file holds all the types that you can derive from to create metrics. An enormous amount of effort was put in to make this as simple as possible, but stats are hard so I’ll try to hold your hand as best I can.
-
-The first class is the Metric class. Think of this as an abstract class that you normally don’t derive from. However, if you ever wanted to hard-code information into the metric system this is where you could do it. When making metrics its important to remember that we define a metric to have one owner (profile). Therefore if you want to generate a single metric over multiple owners its usually wise to use the generator class. However if you want to generate metrics like word frequency, or globally creating a single metric is ideal because it has one owner. 
-
-The next class is the ComputableMetric class. This class gives you access to an abstract method final_update that you can override. What makes this amazing is that it gives you access to TweetAnalyticsHelper or as I call it the stat_helper.  Think of the stat_helper as a container of ProfileWithTweetProperties that holds every twitter profile that we crawl along with np arrays over every stat. You can check out these classes at /helpers/profile in the metric system. 
-
-Sometimes you need a little more power to create metrics and that’s where the OverTweetMetric class comes from. It inherients the Computablemetric which provides the final_update call, but also gives you access to a function tweet_update which is fired over every single tweet!
-
-Next we have DependentMetric class. If you need to access a metric that’s generated else where that’s what this is for. Simply inherent from this class in addition to you’re other inheritance and call get_metric( metric_name ). Notice you must call add_dependency( metric_name ) in the init function of this class or else we will raise an exception. This allows us to solve the dependency graph.
-
-Lastly, we have MetricGenerator class. The MetricGenerator allows you to create multiple metrics at the same time. Most of the time this is the class you want. Many of our metrics that we generate are MetricGenerators. Instead of having 100’s of Metric files we like to loop over properties and generate huge sets of metrics.
-
-For your first metric we recommend to start with something useful so lets start with a MetricGenerator and DepedentMetric too. In the generator folder create a new file like metric_your_name.py. We start by defining our class name. You can name it whatever you want but try to align it with your file name and start with the word gen.
-
-I’m going to create a new metric that normalizes a previously generated metric likes per follower. The likes per follower is such a small number ‘ 0.001’ so it’s hard to compare schools against each other.
-
-So we start by creating a file named gen_likes_per_follower_normalized.py, We look at the metricGenerator class and see the abstract method generate_metrics(stat_help). We start by using python inheritance to gain the functionality we want. 
+```python
+from metric_generator import MetricGenerator, DependentMetric
 
 class LikesPerFollowerNormalized(MetricGenerator, DependentMetric):
-	def __init__(self):
-    	self.my_metric_name = "likes_per_follower_normalized"
-    	MetricGenerator.__init__(self, expected_metric_names=[ self.my_metric_name])
-    	DependentMetric.__init__(self)
-    	self.add_dependency('likes_per_follower')
+    def __init__(self):
+        self.my_metric_name = "likes_per_follower_normalized"
+        MetricGenerator.__init__(self, expected_metric_names=[self.my_metric_name])
+        DependentMetric.__init__(self)
+        self.add_dependency('likes_per_follower')
+```
 
-Notice that we Init the Metric Generator with a list of the expected metric names. This is important! Don’t worry we forget all the time and if you forget it will spit out an exception signaling for you to add it in. Secondly notice we added the dependency we plan to use. Again its okay if you forget it an exception will spit out signaling you to add it in!
+**Key Points:**
+- Initialize the `MetricGenerator` with the expected metric names. This is crucial and forgetting this can cause an exception.
+- Add a dependency for the metric this generator depends on, `likes_per_follower`.
 
-Next we define the abstract method generate_metrics and some helper functions. In the case of the MetricGenerator the generate_metrics is what returns the individual Metric for each profile that we generate over.
+## Step 3: Implement the `generate_metrics` Method
 
-    def generate_metrics(self, stat_helper: TweetAnalyticsHelper) -> list[Metric]:
+This method will process data and return a list of normalized metrics.
 
+```python
+def generate_metrics(self, stat_helper: TweetAnalyticsHelper) -> list[Metric]:
+    likes_per_follower_metrics = self.get_metric('likes_per_follower')
+    normalized_values = self.normalize(likes_per_follower_metrics)
+    return self.create_normalized_metric("likes_per_follower_normalized", normalized_values)
+```
 
-        # Assuming stat_helper has a method to get a metric by name, which is not evident from the provided code
-        likes_per_follower_metrics = self.get_metric('likes_per_follower')
+## Step 4: Define Helper Functions
 
+Add helper functions to normalize the data and create metric objects.
 
-        # Perform normalization on the likes_per_follower metric
-        normalized_values = self.normalize(likes_per_follower_metrics)
+### Normalize Function
 
+```python
+def normalize(self, metrics: dict[str, Metric]):
+    values = [metric.get_data() for metric in metrics.values()]
+    min_val = min(values)
+    max_val = max(values)
+    normalized_values = {profile: (metric.get_data() - min_val) / (max_val - min_val) for profile, metric in metrics.items()}
+    return normalized_values
+```
 
-        # Constructing a Metric object with normalized data
-        normalized_metrics = self.create_normalized_metric("likes_per_follower_normalized", normalized_values)
+### Create Normalized Metric Function
 
+```python
+def create_normalized_metric(self, name, normalized_data):
+    metrics = []
+    for profile_name, data in normalized_data.items():
+        metric = Metric(owner=profile_name, metric_name=self.my_metric_name)
+        metric.set_data(data)
+        metrics.append(metric)
+    return metrics
+```
 
-        return normalized_metrics
+Here is the continuation of the guide in Markdown format:
 
+```markdown
+## Step 5: Using the `stat_helper`
 
-    def normalize(self, metrics: dict[str, Metric]):
-        # Assuming metrics is a dict with profile_name as key and Metric object as value
-        # Extract all numerical values from the metrics for normalization
-        values = [metric.get_data() for metric in metrics.values()]
-        min_val = min(values)
-        max_val = max(values)
-       
-        # Applying min-max normalization
-        normalized_values = {profile: (metric.get_data() - min_val) / (max_val - min_val)
-                            for profile, metric in metrics.items()}
-        return normalized_values
-   
+Though our initial implementation doesn't require using `stat_helper`, defining it with the type hint `TweetAnalyticsHelper` is beneficial:
 
+```python
+def generate_metrics(self, stat_helper: TweetAnalyticsHelper) -> list[Metric]:
+    # Implementation goes here
+```
 
-    def create_normalized_metric(self, name, normalized_data):
-        # Assuming normalized_data is a dict mapping profile names to their normalized values
-        metrics = []
-        for profile_name, data in normalized_data.items():
-            # Creating a new Metric object for each profile with its normalized data
-            metric = Metric(owner = profile_name, metric_name= self.my_metric_name )  # Adjust this depending on actual Metric constructor.
-            metric.set_data(data)
-            metrics.append(metric)
-        return metrics
+This type helps clarify the expected functionality and facilitates debugging by providing more context about available methods.
 
+## Step 6: Integrating Your Metric Generator
 
+Once your class is ready, integrate it into the metric system:
 
+### Update the Build System
 
-Notice we don’t even need to use the stat_helper! It’s important to define the stat_helper with the type help ‘TweetAnalyticsHelper’. It really allows you to see what’s going on. When generating metrics it helps to look around at our previous work and start from there. You can always debug as you go along with break points to see what is happening. The ultimate goal is to return a list of Metrics with the correct owner which should be profile_name (we use username as the owner for most of our metrics), the correct metric_name, and then setting the metric.set_data() with the correct data.
+Add your new metric generator class to `../metric_system/build.py`:
 
-Now that we have built our class lets add it to the …/metric_system/build.py. Here we can import our metric and add it to the smc anywhere you like. Our dependency solver will automatically order the metrics to be computed in the correct order. That’s why you have to add a metric_name to everything!
+```python
+from gen_likes_per_follower_normalized import LikesPerFollowerNormalized
 
-Similarly to before let's go to the repo/scripts/generate_metrics.py. Lets run it like it is just to make sure it works. Open up backend/out/test.json and ctrl+f and type your metric_name in. Once you find it verify its what you expected. You make have to go back and fix some things. Once it’s generating correctly, its time to turn of debug mode by setting it to false and rename the file string to “full_metric_output.json”. Now lets generate. Depending on your PC it make take a while so so go grab a cup of coffee and relax. 
-Once it’s done let's examine the out folder again. Verify that the file seems right and that your new metric aligns with your expectations. You can move that file into the main directory of the repo and overwrite the old one. 
+# Assuming an existing function or method where metrics are registered
+register_metric(LikesPerFollowerNormalized())
+```
 
-To upload the metric we are going to use a file called json_to_firebase.py which is located in the scripts folder. In order to run this function we need a json authentication file for the cloud function invoker account. Navigate to the Tide Tweet Metrics Google drive  https://drive.google.com/drive/u/0/home and you should see a file named ttm_key.7z. We used 7 zip 256 sha to encrypt it. If you’re file system can’t decrypt it download 7 zip. https://www.7-zip.org/. After downloading it unzip/unencrypt and put it somewhere on your system, I generally keep it out of the repo incase it somehow got pushed (although I have it in .gitiignore too). The service_account_key in the upload_metrics function must match that key while the file path must match the full_metric_json_output.json that we generated earlier. After getting everything set up run the function!
+The dependency solver in the system will automatically determine the correct computation order based on dependencies you've defined.
 
-You should receive something like: 
- 200
+### Test Your Implementation
+
+Run the existing script to generate metrics and verify the output:
+
+1. Execute `repo/scripts/generate_metrics.py` without making changes to ensure everything is set up correctly.
+2. Open `backend/out/test.json` and search for your `metric_name` to verify the output.
+
+### Debugging and Output Verification
+
+If the metric isn't correct, adjust your code as needed. Once confirmed, set the debug mode to false and rename the output file:
+
+```bash
+# Rename the test output to the final output file name
+mv backend/out/test.json backend/out/full_metric_output.json
+```
+
+Run the generation script again and, depending on your machine, this might take some time. Use this period to take a break.
+
+### Verify the Final Output
+
+Check the `out` folder to ensure the generated file meets your expectations. Move this file to the main directory, replacing the old one.
+
+## Step 7: Uploading Metrics to Firebase
+
+To upload the metrics to Firebase, use the `json_to_firebase.py` script located in the `scripts` folder:
+
+1. Download and set up 7-Zip if not already installed from [here](https://www.7-zip.org/).
+2. Navigate to the Tide Tweet Metrics Google Drive to download the encrypted `ttm_key.7z` file.
+3. Decrypt this file to obtain the JSON authentication key needed for Firebase.
+4. Set up the `service_account_key` in `json_to_firebase.py` to match the path of your decrypted key and `full_metric_output.json`.
+
+Run the script, and you should see a success message:
+
+```bash
+200
 {"message":"File uploaded and Firestore updated"}
+```
 
-If not verify that your paths are correct. If you’re running into trouble you can try to go to the google cloud cli console using our gmail. Login and go to https://console.firebase.google.com/u/0/ -> tide tweet metrics project -> storage and replace the file. Make sure the file is named exactly as the file you’re replacing. Then go to Firestore database and in the file version collection manually edit the version: “string…”. Changing one letter will cause the local storage version control system to fire an update!
+If there are any issues, double-check your paths and configurations. For manual troubleshooting, access the Google Cloud console and navigate to the Firestore database to manually update file versions if necessary.
 
-Now that we have added our metrics lets get to work on the frontend. CD into the /web/frontend/ and run the command npm install. After npm packages are done installing you need to globally install angular with the command “npm install -g @angular/cli”. If you have any trouble installing angular globally look for more information here https://angular.io/cli. After angular is done installing you are now ready to serve the front end. You can run the command ng serve –open. Now you can login with our gmail credentials or you can create your own account and login into our gmail admin account and enable yourself. Lets see if we can find our metric! Lets try to make a new card and see if we can find it. Hit card edit and click the plus metric card. See if you can find it. Wait you can’t find can you? Instead lets see if we can find it by adding a graph. Hmm now we see it. Why’s that? Well we have a key translation layer on the frontend that is able to parse are metric keys. Typically our metrics have this type of key structure. Each independent part should be chained with underscores like tweet_likes. If there’s another property like mean. We append it likes this ‘tweet_likes-mean”. Lets go back into the code and add our new metric to the key translation service. 
+Here's the continuation of your guide in Markdown format, detailing the process for integrating your new metric into the frontend of your application:
 
-Navigate to web/frontend/src/core/services and open the key-translator.service.ts. As you can see this service contains a mapping from our metric keys into English words. At the very bottom after likes_per_follower I’ll add mine. You should now see your key correctly translated. 
+```markdown
+## Step 8: Setting Up the Frontend
 
-That completes the add my metric tutorial!
+Now that our metric has been integrated into the backend, let's set up the frontend to display this new data.
 
-To learn more about our system you can read the documentation
+### Install Necessary Packages
+
+Navigate to your frontend directory and install necessary packages:
+
+```bash
+cd /web/frontend/
+npm install
+```
+
+### Install Angular CLI
+
+Install Angular globally using npm. This step is necessary for running the Angular project:
+
+```bash
+npm install -g @angular/cli
+```
+
+If you encounter any issues during installation, refer to the [Angular CLI documentation](https://angular.io/cli) for troubleshooting tips.
+
+### Serve the Frontend
+
+With Angular CLI installed, you can now serve your frontend:
+
+```bash
+ng serve --open
+```
+
+This command compiles the application and opens it in your default web browser.
+
+### Accessing the Application
+
+Log in using the provided Gmail credentials, or create your own account. If necessary, log in to the Gmail admin account and enable your new user account for access.
+
+### Verify Your New Metric
+
+Attempt to find your new metric in the frontend:
+
+1. Navigate to the card editor and click on the "plus metric card" to add a new card.
+2. Try to find your new metric in the list. If it's not appearing, let's try adding it through a different component, like a graph.
+
+#### Troubleshooting
+
+If the metric appears in the graph but not elsewhere, it might be due to the key translation layer:
+
+- Our frontend uses a key translation service to convert metric keys into more readable formats.
+- Metric keys are typically structured with underscores separating words (e.g., `tweet_likes`).
+- If a metric has additional properties, they are appended with a dash (e.g., `tweet_likes-mean`).
+
+### Update Key Translation Service
+
+To ensure your metric is correctly displayed and understood in the frontend, update the key translation service:
+
+```bash
+# Navigate to the key translation service file
+cd web/frontend/src/core/services
+nano key-translator.service.ts
+```
+
+In this TypeScript file, you'll see a mapping from metric keys to English words. Add your new metric key at the end of this mapping:
+
+```typescript
+// Example addition to the key translator
+keyTranslations['likes_per_follower_normalized'] = 'Likes per Follower (Normalized)';
+```
+
+Now, your metric key should be correctly translated and visible in all relevant parts of the frontend.
+
+## Conclusion
+
+You have now successfully added your metric to both the backend and frontend of our system. To understand more about how metrics and the entire system function, consider reviewing our detailed documentation.
+
+This tutorial covers the essential steps needed to fully integrate and verify a new metric in your project.
+```
