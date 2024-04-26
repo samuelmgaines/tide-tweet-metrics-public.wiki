@@ -187,9 +187,6 @@ def create_normalized_metric(self, name, normalized_data):
     return metrics
 ```
 
-Here is the continuation of the guide in Markdown format:
-
-```markdown
 ## Step 5: Using the `stat_helper`
 
 Though our initial implementation doesn't require using `stat_helper`, defining it with the type hint `TweetAnalyticsHelper` is beneficial:
