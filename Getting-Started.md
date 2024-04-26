@@ -122,10 +122,6 @@ First, open the file located at `/metric_system/metric.py`. This file contains t
 - **Functionality**: Allows the creation of multiple metrics simultaneously. This is often the preferred class for metric creation.
 - **Common Use**: Many of our metrics are generated through `MetricGenerator` classes due to their ability to loop over properties and generate large sets of metrics efficiently.
 
-
-Let's transform and improve your guide into proper Markdown format:
-
-```markdown
 # Metric Generator Tutorial
 
 This guide will help you create a normalized metric generator for your project, which is particularly useful for metrics that are hard to compare directly due to their scale, such as "likes per follower".
