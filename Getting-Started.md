@@ -334,4 +334,3 @@ Now, your metric key should be correctly translated and visible in all relevant 
 You have now successfully added your metric to both the backend and frontend of our system. To understand more about how metrics and the entire system function, consider reviewing our detailed documentation.
 
 This tutorial covers the essential steps needed to fully integrate and verify a new metric in your project.
-```
