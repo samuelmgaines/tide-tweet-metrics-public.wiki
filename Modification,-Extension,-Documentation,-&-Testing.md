@@ -1,5 +1,5 @@
 # How to Make Changes
-If you plan on running and testing things inside Docker, then follow the steps listed in this section of our wiki: https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Software-Installation. This will spin everything up in a Docker. When you make changes to the code, you can rebuild the Docker image and create new containers.
+If you plan on running and testing things inside Docker, then follow the steps listed in this section of our wiki: https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Getting-Started. This will spin everything up in a Docker. When you make changes to the code, you can rebuild the Docker image and create new containers.
 
 If, instead, you would like to develop and test new code without spinning up Docker, follow the steps below:
 
