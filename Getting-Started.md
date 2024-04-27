@@ -2,6 +2,8 @@
 
 Welcome to the Tide Tweet Metrics documentation! This guide will provide a quick overview of the system's architecture, a walkthrough on setting up your development environment, and a tutorial on adding new metrics. Let's dive in!
 
+**Notice**: In order to push updates through to the back-end will require admin access (our Tide Tweet Metric Account). Please email tefreeman@crimson.ua.edu.
+
 ## System Overview
 
 Tide Tweet Metrics is built upon four main systems, working together to provide a comprehensive analysis of Twitter data:
