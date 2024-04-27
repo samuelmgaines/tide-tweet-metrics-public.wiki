@@ -1,5 +1,5 @@
 # How to Make Changes
-If you plan on running and testing things inside Docker, then follow the steps listed in this section of our wiki: https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Getting-Started. This will spin everything up in a Docker. When you make changes to the code, you can rebuild the Docker image and create new containers.
+If you plan on running and testing things inside Docker, then follow the steps listed in this section of our wiki: https://github.com/samuelmgaines/tide-tweet-metrics-public/wiki/Getting-Started. This will spin everything up in a Docker.
 
 If, instead, you would like to develop and test new code without spinning up Docker, follow the steps below:
 
@@ -43,15 +43,15 @@ An overview of the different parts of our code can be found in the following vid
 Here are some highlights:
 - A issue we encountered was the shutdown of the mirror sites that we originally crawled. A need crawler was created to address this issue.
 - `backend/crawler_sys` is where the crawler code can be found.
-  - `schedule.py` is where the CrawlerScheduler is located. It is essentially the starting point. This is what manages the threads that get spun up to crawl Twitter.
+  - `main.py` is where the crawler is initiated. It is essentially the starting point. This is starts the Crawl Scheduler which manages the threads that get spun up to crawl Twitter.
   - `driver.py` contains the custom Chrome driver.
 - `backend/encoders` is where the various encoders for data are located.
 - `backend/firebase_cli` contains our cloud functions. This how our Firebase and Django communicate.
 - `backend/metric_system` contains our metric system, which generates useful metrics from the raw data. This is where you likely want to start when seeking to understand the system.
   - The different metric types inherit from the Metric classes in metric.py.
-  - Metric generators are found the generators subdirectory.
-- The `web/frontend` directory contains our frontend code.
-  - This includes directives, guards, interfaces, modules, displayables, graphing, metric manipulation, and more.
+  - Most of are Metrics that we generated are found the generators subdirectory.
+- The `web/frontend` directory contains our frontend Angular code.
+  - Built with the AG charts framework and Angular Material Component library.
 
 # How to Run Automated Testing
 User Acceptance Testing information/documentation can be found in the `test.md` file.
