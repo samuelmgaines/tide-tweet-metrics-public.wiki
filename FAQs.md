@@ -3,8 +3,8 @@
 ### Why can I not change the Primary Twitter Account?
 If the Primary Twitter Account box is grayed out on your My Profile page, it is because you are not an admin. Reach out to an admin to request the change to be made.
 
-### Why am I getting permission errors when trying to run the Docker script?
-Depending on your server, Docker commands could require elevated privileges. Add `sudo` to the beginning of your `docker_runner.sh` execution. If you are still receiving permission errors, you might need to adjust the contents of `docker_runner.sh` to include `sudo` in some scripted commands.
+### Why am I getting permission errors when trying to deploy with Docker?
+Depending on your server, Docker commands could require elevated privileges. Add `sudo` to the beginning of your Docker execution. If you are still receiving permission errors, you might need to adjust the contents of the scripts to include `sudo` in some commands.
 
 ### Why are my metrics generated over time failing the automated tests? They were working yesterday, and I made no changes.
 The automated tests compare manually calculated metrics with mass generated metrics. These generated metrics are stored in `ex_testing_metric_out.json`. If your metrics over time are failing, it is probably because this file was generated in the past (and is therefore holding out of date metrics). Make sure you update the contents of this file by executing `tests/backend/metric_system/test_metric_system.py`. Remember, `main_config.json` must be configured to access the MongoDB, as this script reaches out to the database when generating the metric output.
