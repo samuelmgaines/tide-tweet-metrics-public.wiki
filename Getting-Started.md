@@ -262,7 +262,8 @@ To upload the metrics to Firebase, use the `json_to_firebase.py` script located 
 1. Download and set up 7-Zip if not already installed from [here](https://www.7-zip.org/).
 2. Navigate to the Tide Tweet Metrics Google Drive to download the encrypted `ttm_key.7z` file.
 3. Decrypt this file to obtain the JSON authentication key needed for Firebase.
-4. Set up the `service_account_key` in `json_to_firebase.py` to match the path of your decrypted key and `full_metric_output.json`.
+4. Place the file someplace outside the repo (so we don't accidentally push), and where it's easy to write a string path too.
+4. Set up the `service_account_key` in `json_to_firebase.py` (located in scripts folder) to match the path of your decrypted key and `full_metric_output.json`.
 
 Run the script, and you should see a success message:
 
