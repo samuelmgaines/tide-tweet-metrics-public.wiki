@@ -97,8 +97,22 @@ If you prefer to set up the environment manually:
    - Navigate to `/backend/out/test.json`.
    - Open the file to confirm it starts with `{"tweet_likes-mean"...`.
 
+Here's an improved version of your instructions guide in markdown format:
+
 ## Creating a Metric
-Welcome to our metrics system where much of the complexity is abstracted away. While this guide focuses on creating a simple metric, we encourage you to explore the directories `backend/metric_system/compiler` and `backend/metric_system/helpers/` when you're ready to dive deeper.
+Our system tries to simplify much of the complexity associated with metrics. But, data science can be messy! This guide provides a straightforward introduction to creating a basic metric generator. For a deeper dive into the system's capabilities, we encourage you to explore the directories `backend/metric_system/compiler` and `backend/metric_system/helpers/`.
+
+### Understanding Metrics
+
+A metric is essentially a data point that can take various forms: a single number, an array of numbers, a pair of time and number, or a pair of string and number. However, each metric must pertain to *only one owner*. It is also essential for each metric to have a defined name. While metric names do not need to be unique, our system automatically groups metrics by name into one dictionary set.
+
+#### Key Rules:
+- **Single Ownership**: Each metric is associated with a single owner.
+- **Naming Conventions**: It's crucial to adhere to our naming scheme for clarity and consistency:
+  - **Basic Names**: Use keys with underscores and no spaces (e.g., `tweet_likes`, `user_followers`).
+  - **Composite Names**: For metrics involving multiple properties, combine them using a dash `-` (e.g., `tweet_likes-mean`, `user_followers-sum`).
+
+Adhering to these naming conventions ensures that our frontend key translator can correctly parse and convert the metric names into readable strings. This consistency in naming aids in the seamless operation of our metrics system, facilitating easier data management and retrieval.
 
 ### Getting Started
 First, open the file located at `/metric_system/metric.py`. This file contains the classes you can derive from to create your custom metrics. We've made this as straightforward as possible, though be prepared, statistics can get complex!
