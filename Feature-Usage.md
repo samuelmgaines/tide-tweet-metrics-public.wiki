@@ -72,4 +72,4 @@ Any user can opt in for email reports. The user should log in and click My Profi
 
 # Tweet Optimizer
 
-Development is in progress. This section will be updated when the Tweet Optimizer is fully functional.
+Any user can access the tweet optimizer by clicking on Optimizer on the sidebar. The user should then enter a Tweet where it says "Input Tweet here" and click Submit. The optimizer will take some time to run, but an optimized tweet will eventually appear in the Improved Tweet box under the input box. Additionally, under this there will be displayed the estimated likes for both the original tweet and the new tweet.
