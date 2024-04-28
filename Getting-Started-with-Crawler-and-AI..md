@@ -1,4 +1,4 @@
-Below is your guide, formatted in Markdown with improved structure and clarity:
+I highly recommend you complete the Getting Started guide before diving into the Crawler and AI systems. The Crawler and AI systems will likely take some tinkering to get working. 
 
 ---
 
@@ -50,7 +50,3 @@ We have developed a custom BERT model for predicting the like counts of tweets. 
 ## Model Evaluation
 
 `test.py` facilitates separate evaluation of the model, undoing the normalization for validation purposes. We use an untouched test set for accurate validation of the model.
-
---- 
-
-This Markdown format organizes your guide clearly, making it easier to follow and refer to specific sections quickly.
